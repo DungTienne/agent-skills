@@ -14,7 +14,7 @@ Use case diagram trả lời **"ai dùng hệ thống để đạt mục tiêu g
 
 | Phần tử | Ký hiệu | Ý nghĩa |
 |---|---|---|
-| Actor | người que (hoặc icon) | **vai trò** của người/hệ thống ngoài/thiết bị/đồng hồ tương tác với hệ thống. Nằm **ngoài** ranh giới |
+| Actor | **người que** cho actor là người; actor là hệ thống/thiết bị có thể vẽ người que hoặc hộp `«actor»`/`«system»`, nhưng phải nhất quán cả bộ | **vai trò** của người/hệ thống ngoài/thiết bị/đồng hồ tương tác với hệ thống. Nằm **ngoài** ranh giới |
 | Use case | hình elip, tên là cụm động từ | một mục tiêu có giá trị với actor |
 | System boundary | hình chữ nhật có tên hệ thống | phạm vi hệ thống; use case nằm trong |
 | Association | đường liền, không mũi tên | actor tham gia use case |

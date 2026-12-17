@@ -25,8 +25,8 @@ Mermaid **không có use case diagram**. Nếu người dùng chỉ có Mermaid 
 
 ```mermaid
 flowchart LR
-    kh(["Khách hàng"])
-    cong(["Cổng thanh toán"])
+    kh["«actor»<br/>Khách hàng"]
+    cong["«actor»<br/>Cổng thanh toán"]
     subgraph he_thong["Hệ thống Cửa hàng online"]
         direction TB
         uc1(["Đặt hàng"])
@@ -39,7 +39,7 @@ flowchart LR
     uc3 -. "«extend»" .-> uc1
 ```
 
-Quy ước xấp xỉ: tác nhân là hình stadium nằm **ngoài** `subgraph` (ranh giới hệ thống), use case là hình stadium trong `subgraph`, association là đường liền không mũi tên, include/extend là mũi tên đứt có nhãn. Hướng mũi tên: include đi từ use case gốc tới use case được include; extend đi từ use case mở rộng tới use case gốc.
+Quy ước xấp xỉ: Mermaid không có hình người que, nên tác nhân là **hình chữ nhật có nhãn `«actor»`** nằm **ngoài** `subgraph` (ranh giới hệ thống); tuyệt đối không dùng cùng hình bầu dục với use case vì người xem sẽ không phân biệt được. Use case là hình stadium (bầu dục) trong `subgraph`, association là đường liền không mũi tên, include/extend là mũi tên đứt có nhãn. Hướng mũi tên: include đi từ use case gốc tới use case được include; extend đi từ use case mở rộng tới use case gốc.
 
 ## Activity
 
