@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sequence-state-order
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Sequence diagram Mermaid đúng với code: người gọi/client ngoài cùng bên trái, OrderController, OrderService, repository,
+  PaymentGateway, MessageQueue; thông điệp đặt tên theo phương thức thật (pay, findById, charge, save, publish);
+  nhánh không phải PENDING và nhánh thanh toán bị từ chối dùng alt/opt có guard; publish lên queue vẽ bất đồng bộ.
+  State machine Mermaid khớp code: PENDING (khởi tạo), PAID, SHIPPED, DELIVERED, CANCELLED, EXPIRED; hủy từ PENDING và PAID
+  (PAID có hoàn tiền), hủy khi SHIPPED bị từ chối (không vẽ transition, có ghi chú), hết hạn do timer 24 giờ,
+  REFUNDED được nhận diện là giá trị enum chưa dùng/không tới được. Cú pháp Mermaid hợp lệ.

@@ -67,6 +67,47 @@ Skill tự kích hoạt khi bạn nói tới việc bắt đầu hoặc tiếp t
 - `assets/templates/`: mẫu `CLAUDE.md` và các file trong `docs/`
 - `evals/`: các tình huống kiểm thử hành vi của skill (khởi tạo dự án, tiếp tục phiên, làm tiếp việc dở, yêu cầu đổi stack mâu thuẫn ADR, thêm tính năng nhất quán). Người dùng skill không cần thư mục này.
 
+## diagram-designer
+
+Phân tích dự án (yêu cầu, user story, code, schema DB, thư mục `docs/`) rồi **vẽ hoặc rà soát diagram đúng quy tắc**: use case, activity, sequence, class, ERD, state machine, component, deployment, C4, DFD, BPMN. Xuất Mermaid hoặc PlantUML, tự kiểm tra cú pháp và đối chiếu chéo giữa các diagram để cả bộ không mâu thuẫn nhau.
+
+Skill đi theo quy trình **hiểu, lập bản phân tích bằng chữ, vẽ, kiểm tra**: mỗi phần tử của diagram phải truy được về yêu cầu hoặc code, điều tự suy đoán được đánh dấu "(đề xuất - chờ xác nhận)", và skill nói trung thực mức kiểm tra đã làm (parse, lint hay render thật).
+
+### Cài đặt
+
+```bash
+npx skills add DungTienne/agent-skills@diagram-designer
+```
+
+Hoặc:
+
+```bash
+npx skills add https://github.com/DungTienne/agent-skills --skill diagram-designer
+```
+
+Thêm `-g` để cài cho mọi dự án (user scope), `-y` để bỏ qua bước hỏi xác nhận.
+
+### Cách dùng
+
+Skill tự kích hoạt khi bạn nhờ vẽ, cập nhật hoặc review sơ đồ, ví dụ:
+
+- "Vẽ ERD từ schema.sql để dán vào README."
+- "Dựa vào docs/requirements.md vẽ use case tổng thể và activity cho chức năng F01."
+- "Vẽ sequence cho luồng thanh toán và state machine cho trạng thái đơn hàng theo đúng code."
+- "Phân tích hệ thống rồi vẽ các diagram cần thiết cho dự án."
+
+Mặc định diagram được lưu ở `docs/diagrams/NN-<loại>-<chủ-đề>.md` kèm chỉ mục `docs/diagrams/README.md`.
+
+### Thành phần
+
+- `SKILL.md`: quy trình chính và cách chọn loại diagram, chọn công cụ
+- `references/`: ký hiệu, quy tắc, cách suy ra từ yêu cầu hoặc code, lỗi thường gặp và checklist cho từng loại diagram; cú pháp Mermaid/PlantUML đã kiểm tra; quy tắc đối chiếu chéo; nguồn và những điểm chưa xác minh với đặc tả UML (`references/sources.md`)
+- `scripts/check_diagrams.py`: kiểm tra cú pháp Mermaid bằng chính parser của Mermaid (cần Node.js, lần đầu tự cài `mermaid` và `jsdom`), lint tĩnh PlantUML và chạy PlantUML thật nếu máy có
+- `evals/`: các tình huống kiểm thử (ERD từ schema, use case + activity từ yêu cầu, sequence + state từ code). Người dùng skill không cần thư mục này.
+
+### Lưu ý
+
+Ví dụ PlantUML trong skill mới được lint tĩnh, chưa render thật trên máy phát triển. Phần ký hiệu UML dựa trên nguồn thứ cấp vì chưa đọc trực tiếp đặc tả OMG; danh sách điểm chưa xác minh nằm ở `references/sources.md`.
 ## Ngôn ngữ
 
 Skill viết bằng tiếng Việt. Agent giao tiếp và viết tài liệu bằng ngôn ngữ người dùng đang dùng, thuật ngữ kỹ thuật giữ nguyên tiếng Anh.

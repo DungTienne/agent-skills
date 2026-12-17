@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: usecase-activity-clinic
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Use case diagram đúng quy tắc: có ranh giới hệ thống, actor là vai trò nằm ngoài ranh giới (kể cả actor phi người
+  như Cổng SMS, Cổng thanh toán hoặc bộ lập lịch cho nhắc lịch), use case là cụm động từ, include/extend đúng hướng và
+  đúng ngữ nghĩa (đặt cọc online và bảo hiểm là tùy chọn). Activity diagram cho F01 có một điểm bắt đầu, swimlane theo
+  vai trò, decision có guard phủ hết (khung giờ đầy, có hồ sơ chưa, đặt cọc hay không, thanh toán cọc thất bại), có
+  merge, final node, tên hành động là cụm động từ. Các điểm yêu cầu còn mơ hồ (hạn hủy lịch, cọc thất bại) được nêu
+  thành giả định/câu hỏi còn mở thay vì tự quyết. File được lưu trong docs, có mô tả để mang đi họp.

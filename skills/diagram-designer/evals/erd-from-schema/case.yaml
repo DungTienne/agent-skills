@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: erd-from-schema
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Một ERD Mermaid (crow's foot) cho đủ 6 bảng, đúng khóa và lực lượng, lưu thành file có thể dán vào README,
+  có cú pháp hợp lệ. Bảng chi_tiet_muon được thể hiện là bảng nối của quan hệ N-N giữa phieu_muon và ban_sao
+  (khóa ghép, quan hệ identifying). the_loai tự tham chiếu với cha tùy chọn. Phần nhận xét thiết kế chỉ ra được
+  tac_gia là danh sách trong một cột (vi phạm 1NF) và thanh_pho phụ thuộc bắc cầu qua ma_buu_dien (vi phạm 3NF).
+  Báo cáo nói rõ mức kiểm tra đã làm với diagram, không khẳng định "đã render" khi mới parse.
